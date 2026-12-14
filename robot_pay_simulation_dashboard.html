@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071326">
+<title>Robot Pay — Simulation Dashboard</title>
+<style>
+:root{--bg:#071326;--panel:#101f38;--panel2:#142744;--line:#263b5b;--cyan:#55e5f2;--blue:#6795ff;--text:#eef5ff;--muted:#9aacc7;--green:#62dfad;--amber:#ffd27a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#15365a 0,#071326 42%);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:980px;margin:auto;padding:20px 15px 45px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.5px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#1e6485,#243c78);display:grid;place-items:center;font-size:24px;box-shadow:0 8px 25px #0005}.tag{font-size:11px;color:#081624;background:var(--amber);font-weight:900;padding:5px 9px;border-radius:99px}
+h1{font-size:clamp(24px,5vw,36px);line-height:1.12;margin:8px 0}h2{font-size:18px;margin:0 0 13px}.sub{color:var(--muted);margin:0 0 18px}.notice{border:1px solid #8c6b2e;background:#302718;color:#ffe4a8;padding:12px 14px;border-radius:13px;font-size:13px;margin:15px 0 18px}
+.grid{display:grid;grid-template-columns:1.25fr .75fr;gap:15px}.card{background:linear-gradient(160deg,#142744,#0e1c32);border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:0 12px 30px #0002}.hero{display:flex;align-items:center;gap:14px}.bot{width:72px;height:72px;flex:none;border-radius:20px;background:linear-gradient(145deg,#174c70,#2c4382);display:grid;place-items:center;font-size:39px}.eyebrow{font-size:11px;letter-spacing:1.2px;color:var(--cyan);font-weight:800;text-transform:uppercase}.level{font-size:22px;font-weight:850}.muted{color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}.stat{background:#0a172b;border:1px solid #203654;border-radius:13px;padding:12px}.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{font-size:20px}.timer{text-align:center;padding:17px 8px}.time{font-size:clamp(34px,8vw,50px);font-variant-numeric:tabular-nums;font-weight:900;letter-spacing:2px;color:var(--cyan);margin:8px 0}.progress{height:9px;background:#263b58;border-radius:20px;overflow:hidden;margin:12px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .5s}.btn{border:0;border-radius:12px;padding:12px 15px;font-weight:800;background:linear-gradient(90deg,#4bd7e8,#8cbbff);color:#071326;cursor:pointer}.btn.secondary{background:#203958;color:var(--text);border:1px solid #385575}.btn:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.section{margin-top:15px}.levels{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.levelbox{padding:11px 8px;border:1px solid var(--line);border-radius:12px;background:#0b192d;text-align:center}.levelbox.active{border-color:var(--cyan);box-shadow:inset 0 0 0 1px #55e5f255}.levelbox b{display:block;font-size:12px}.levelbox small{color:var(--muted);font-size:10px}.table{width:100%;border-collapse:collapse;font-size:13px}.table td,.table th{padding:10px 7px;border-bottom:1px solid #263b58;text-align:left}.table th{color:var(--muted);font-weight:600}.pill{font-size:11px;border:1px solid #42617e;border-radius:99px;padding:3px 8px;color:var(--cyan)}.footer{color:var(--muted);font-size:11px;text-align:center;margin:22px 0}.hidden{display:none}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.levels{grid-template-columns:repeat(2,1fr)}.top{align-items:flex-start}.stats{grid-template-columns:repeat(2,1fr)}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="brand"><div class="logo">🤖</div><div>ROBOT <span style="color:var(--cyan)">PAY</span><div class="muted" style="font-size:11px;font-weight:500">BOT WORK SIMULATOR</div></div></div><span class="tag">SIMULATION ONLY</span></header>
+<h1>Welcome back, Operator.</h1><p class="sub">Your Robot Pay demo dashboard is ready.</p>
+<div class="notice"><b>Demo environment:</b> No real cash-in, earnings, commissions, or withdrawals. The countdown only simulates elapsed time. All displayed amounts are illustrative and cannot be claimed or transferred.</div>
+<div class="grid">
+<section class="card">
+<div class="hero"><div class="bot">🤖</div><div><div class="eyebrow">Active bot · Level 1</div><div class="level">Rookie Bot</div><div class="muted">Demo activation value: ₱150</div></div></div>
+<div class="stats">
+<div class="stat"><small>Account phone</small><strong style="font-size:17px">09123456789</strong></div>
+<div class="stat"><small>Bot status</small><strong id="status" style="color:var(--green)">Ready</strong></div>
+<div class="stat"><small>Illustrative daily figure</small><strong>₱25</strong></div>
+<div class="stat"><small>Withdrawable balance</small><strong>₱0.00</strong></div>
+</div>
+<div class="actions"><button class="btn" id="start">Start 24-hour simulation</button><button class="btn secondary" id="reset">Reset demo</button></div>
+<p class="muted" style="font-size:12px;margin:10px 0 0">Press Start to begin a real-time 24-hour countdown in this browser. Closing the page does not stop the timer.</p>
+</section>
+<section class="card timer">
+<div class="eyebrow">Bot work cycle</div><h2 style="margin-top:5px">24-hour countdown</h2><div class="time" id="clock">24:00:00</div>
+<div class="progress"><div class="bar" id="bar"></div></div><div class="muted" id="timerLabel">Not started</div>
+<div class="notice" style="text-align:left;margin-bottom:0">When the timer finishes, the demo status changes to “Cycle complete.” No money is generated and no withdrawal is enabled.</div>
+</section></div>
+<section class="card section"><h2>Robot bot levels</h2><div class="levels">
+<div class="levelbox active"><b>01 · Rookie</b><small>₱150 demo value</small></div><div class="levelbox"><b>02 · Scout</b><small>₱350 demo value</small></div><div class="levelbox"><b>03 · Warrior</b><small>₱850 demo value</small></div><div class="levelbox"><b>04 · Guardian</b><small>₱1,800 demo value</small></div><div class="levelbox"><b>05 · Elite</b><small>₱5,000 demo value</small></div>
+</div></section>
+<div class="grid section">
+<section class="card"><h2>Illustrative time projections</h2><table class="table"><thead><tr><th>Period</th><th>Level 1 sample figure</th><th>Meaning</th></tr></thead><tbody><tr><td>7 days</td><td>₱175</td><td>Hypothetical</td></tr><tr><td>15 days</td><td>₱375</td><td>Hypothetical</td></tr><tr><td>75 days</td><td>₱1,875</td><td>Hypothetical</td></tr></tbody></table><p class="muted" style="font-size:11px">Arithmetic examples only (₱25 × days), not forecasts, income, or promised returns.</p></section>
+<section class="card"><h2>Referral demo</h2><div class="stat"><small>Invite code</small><strong style="font-size:17px">ROBOT-091234</strong></div><div class="stats"><div class="stat"><small>Direct invites</small><strong>0</strong></div><div class="stat"><small>Demo commission</small><strong>₱0.00</strong></div></div><p class="muted" style="font-size:12px">Referral tracking is a visual placeholder only. No referral rewards or commissions are calculated or paid.</p></section>
+</div>
+<section class="card section"><h2>Account & security</h2><div class="stats"><div class="stat"><small>Login method</small><strong style="font-size:16px">Phone number</strong></div><div class="stat"><small>Password</small><strong style="font-size:16px">••••••••••</strong></div></div><p class="muted" style="font-size:12px;margin-bottom:0">Demo credentials: 09123456789 / Robot123! This standalone prototype does not authenticate users or store passwords. Do not reuse this password on any real account.</p></section>
+<div class="footer">ROBOT PAY · LOCAL DEMO PROTOTYPE · NO REAL MONEY MOVEMENT</div>
+</main>
+<script>
+const D=24*60*60*1000;let endAt=null,interval=null;
+const clock=document.getElementById('clock'),statusEl=document.getElementById('status'),label=document.getElementById('timerLabel'),bar=document.getElementById('bar'),start=document.getElementById('start');
+function fmt(ms){let s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=s%60;return [h,m,sec].map(x=>String(x).padStart(2,'0')).join(':')}
+function tick(){if(!endAt)return;let left=endAt-Date.now();if(left<=0){clock.textContent='00:00:00';bar.style.width='100%';statusEl.textContent='Cycle complete';statusEl.style.color='#ffd27a';label.textContent='24-hour demo cycle completed';start.disabled=true;clearInterval(interval);interval=null;return}clock.textContent=fmt(left);bar.style.width=((D-left)/D*100)+'%';label.textContent='Time remaining in simulation';}
+start.addEventListener('click',()=>{if(endAt)return;endAt=Date.now()+D;statusEl.textContent='Working';statusEl.style.color='#55e5f2';start.disabled=true;label.textContent='Simulation running';tick();interval=setInterval(tick,1000)});
+document.getElementById('reset').addEventListener('click',()=>{endAt=null;if(interval)clearInterval(interval);interval=null;clock.textContent='24:00:00';bar.style.width='0%';statusEl.textContent='Ready';statusEl.style.color='#62dfad';label.textContent='Not started';start.disabled=false});
+</script></body></html>
